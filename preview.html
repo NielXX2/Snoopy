@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Para Ti 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #fff8e7, #ffeef5);
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+}
+
+/* FLORES */
+
+.flower{
+    position:fixed;
+    top:-50px;
+    font-size:25px;
+    animation:fall linear infinite;
+    z-index:1;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(120vh) rotate(360deg);
+    }
+}
+
+/* NUBES */
+
+.cloud{
+    position:absolute;
+    background:white;
+    border-radius:50px;
+    opacity:0.7;
+}
+
+.cloud::before,
+.cloud::after{
+    content:'';
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud1{
+    width:120px;
+    height:40px;
+    top:60px;
+    left:-150px;
+    animation:moveClouds 30s linear infinite;
+}
+
+.cloud1::before{
+    width:50px;
+    height:50px;
+    top:-20px;
+    left:15px;
+}
+
+.cloud1::after{
+    width:60px;
+    height:60px;
+    top:-25px;
+    right:15px;
+}
+
+@keyframes moveClouds{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(130vw);
+    }
+}
+
+/* CONTENIDO */
+
+.container{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    min-height:100vh;
+}
+
+.snoopy{
+    width:250px;
+    animation:float 4s ease-in-out infinite;
+    margin-bottom:20px;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+h1{
+    font-family:'Patrick Hand', cursive;
+    font-size:4rem;
+    color:#444;
+    margin-bottom:10px;
+}
+
+.text{
+    max-width:700px;
+    font-size:1.2rem;
+    color:#555;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ffcad4;
+    color:#444;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ffc2d1;
+}
+
+/* CARTA */
+
+.card{
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    max-width:650px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    display:none;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card p{
+    color:#666;
+    line-height:1.8;
+    font-size:1.05rem;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:40px;
+    color:#888;
+    font-size:0.9rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:3rem;
+    }
+
+    .snoopy{
+        width:200px;
+    }
+
+    .text{
+        font-size:1rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- FLORES -->
+
+<div class="flower" style="left:5%; animation-duration:8s;">🌸</div>
+<div class="flower" style="left:15%; animation-duration:10s;">🌼</div>
+<div class="flower" style="left:30%; animation-duration:7s;">🌷</div>
+<div class="flower" style="left:45%; animation-duration:11s;">🌸</div>
+<div class="flower" style="left:60%; animation-duration:9s;">🌼</div>
+<div class="flower" style="left:75%; animation-duration:8s;">🌷</div>
+<div class="flower" style="left:90%; animation-duration:10s;">🌸</div>
+
+<!-- NUBES -->
+
+<div class="cloud cloud1"></div>
+
+<!-- CONTENIDO -->
+
+<div class="container">
+
+    <img 
+    class="snoopy"
+    src="ssss.png"
+    alt="Snoopy">
+
+    <h1>Para Ti 💛</h1>
+
+    <p class="text">
+      Desde que te vi en por esa foto por primera vez, algo cambió en mí.
+    No hizo falta mucho tiempo para darme cuenta de que tienes una forma muy bonita de hacer sentir tranquilo a alguien.
+    Tu sonrisa, tu manera de hablar y esos pequeños detalles tuyos que se quedan dando vueltas en mi cabeza más de lo que imaginas. 🌸
+    </p>
+
+    <button onclick="mostrarCarta()">
+        Ver mas  💌
+    </button>
+
+    <div class="card" id="carta">
+        <p>
+           Todavía nos estamos conociendo, pero sinceramente me gusta la tranquilidad que transmites.
+        Hay personas que llegan y simplemente hacen los días un poco más especiales… y siento que contigo pasa eso. 💛
+            <br><br>
+           No quiero apresurar nada, solo quería que supieras que me gusta mucho coincidir contigo.
+        Y que desde ese día, cada conversación contigo se siente bonita de una manera difícil de explicar. ✨
+            <br><br>
+            Gracias por llegar a mi vida mi princesita linda y se que va a llegar el dia 
+            donde estaremos de la mano y queriendonos unos a otros. 🌸
+        </p>
+    </div>
+
+    <div class="footer">
+        Hecho con mucho cariño por tu negrito bello 🤍
+    </div>
+
+</div>
+
+<script>
+
+function mostrarCarta(){
+    const carta = document.getElementById('carta');
+
+    if(carta.style.display === 'block'){
+        carta.style.display = 'none';
+    }else{
+        carta.style.display = 'block';
+    }
+}
+
+</script>
+
+</body>
+</html>
